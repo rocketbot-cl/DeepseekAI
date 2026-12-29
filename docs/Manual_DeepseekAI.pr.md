@@ -82,6 +82,7 @@ Estabelece conexão com DeepseekAI
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |API Key|Sua chave de API do DeepseekAI|sk-ant...|
+|Tempo de espera opcional (segundos)|Tempo máximo de espera pela resposta do DeepseekAI, em segundos. Padrão 60 segundos.|60|
 |Atribuir à variável|Nome da variável para armazenar a conexão|resultadoDeepseekAI|
 
 ### Obter Modelos
