@@ -1,6 +1,6 @@
 {
   "name": "DeepseekAI",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "Pedro Dresch",
   "license": "MIT",
   "description": "Module to interact with DeepseekAI models from Rocketbot.",
@@ -68,6 +68,28 @@
             "css": "col-md-6",
             "required": true
           },
+          {
+              "type": "input",
+              "placeholder": {
+                  "es": "60",
+                  "en": "60",
+                  "pr": "60"
+              },
+              "title": {
+                  "es": "Tiempo de espera opcional (segundos):",
+                  "en": "Optional wait time (seconds):",
+                  "pr": "Tempo de espera opcional (segundos):"
+              },
+              "description": {
+                  "es": "Tiempo máximo de espera de la respuesta de DeepseekAI, en segundos. Por defecto: 60 segundos.",
+                  "en": "Maximum wait time for a response from DeepseekAI, in seconds. Default: 60 seconds.",
+                  "pr": "Tempo máximo de espera pela resposta do DeepseekAI, em segundos. Padrão: 60 segundos."
+              },
+              "id": "timeout",
+              "css": "col-md-6",
+              "required": false
+            }
+          ,
           {
             "type": "input",
             "placeholder": {

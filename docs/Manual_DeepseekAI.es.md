@@ -7,7 +7,7 @@
 Módulo para interactuar con los modelos de DeepseekAI desde Rocketbot.  
 
 *Read this in other languages: [English](Manual_DeepseekAI.md), [Português](Manual_DeepseekAI.pr.md), [Español](Manual_DeepseekAI.es.md)*
-
+  
 ![banner](imgs/Banner_DeepseekAI.jpg)
 ## Como instalar este módulo
   
@@ -82,6 +82,7 @@ Establece conexión con DeepseekAI
 |Parámetros|Descripción|ejemplo|
 | --- | --- | --- |
 |API Key|Clave API de tu cuenta de DeepseekAI|sk-ant...|
+|Tiempo de espera opcional (segundos)|Tiempo máximo de espera de la respuesta de DeepseekAI, en segundos. Por defecto 60 segundos.|60|
 |Asignar a variable|Nombre de la variable donde se guardará la conexión|resultadoDeepseekAI|
 
 ### Obtener Modelos
