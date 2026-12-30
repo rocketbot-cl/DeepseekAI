@@ -3,24 +3,42 @@ import requests
 from deepseek.const import *
 
 
+DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
+DEFAULT_READ_TIMEOUT = 60     # segundos para esperar la respuesta
+
+
+
 class DeepSeekAPI:
-    def __init__(self, api_key=DEEPSEEK_API_KEY):
+    def __init__(self, api_key=DEEPSEEK_API_KEY, timeout=None):
         if api_key is None:
             raise ValueError("DEEPSEEK_API_KEY is missing")
         self.api_key = api_key
+        self.timeout =  timeout if timeout is not None else (DEFAULT_CONNECT_TIMEOUT, DEFAULT_READ_TIMEOUT)
+
+        
         self.headers = {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
             'Authorization': f'Bearer {self.api_key}'
         }
 
+        
+    def request(self, method, url, **kwargs):
+        try:
+            return requests.request(method, url, timeout=self.timeout, **kwargs)
+        except requests.exceptions.ConnectTimeout:
+            raise Exception(f"Could not connect to DeepSeek API within {self.timeout[0]:g} seconds.")
+        except requests.exceptions.ReadTimeout:
+            raise Exception(f"DeepSeek API did not respond within {self.timeout[1]:g} seconds.")
+        except requests.exceptions.ConnectionError as e:
+            raise Exception(f"Connection error with DeepSeek API: {e}")
 
     def user_balance(self):
-        response = requests.get(API_USER_BAL, headers=self.headers)
+        response = self.request('GET', API_USER_BAL, headers=self.headers)
         return response.json()
 
     def _post_request(self, api_url, payload, stream):
-        response = requests.post(api_url, headers=self.headers, data=json.dumps(payload), stream=stream)
+        response = self.request('POST', api_url, headers=self.headers, data=json.dumps(payload), stream=stream)
         if response.status_code >= 300:
             raise Exception(f"HTTP Error {response.status_code}: {response.text}")
         return response
@@ -59,7 +77,7 @@ class DeepSeekAPI:
             ] if isinstance(prompt, str) else prompt}
         payload.update(kwargs)
 
-        response = self._post_request(API_CHAT_COM, payload, stream)
+        response = self._post_request(API_CHAT_COM, payload, stream=stream)
         return self.completion_impl(response, 'chat') if stream else \
             response.json()['choices'][0].get('message', {}).get('content', '')
 
@@ -81,12 +99,12 @@ class DeepSeekAPI:
         }
 
         payload.update(kwargs)
-        response = self._post_request(API_CHAT_FIM, payload, stream)
+        response = self._post_request(API_CHAT_FIM, payload, stream=stream)
         return self.completion_impl(response, 'fim') if stream else \
             response.json()['choices'][0].get('text', '')
 
     def get_models(self):
-        response = requests.get(API_CHAT_MOD, headers=self.headers)
+        response = self.request('GET', API_CHAT_MOD, headers=self.headers)
         r = response.json()
         models = []
         for i in r['data']:

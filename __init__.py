@@ -42,7 +42,8 @@ try:
     if module == "connect":
         api_key = GetParams("api_key")
         result_var = GetParams("result_var")
-        connect_to_deepseek(api_key, result_var, SetVar, PrintException)
+        timeout = GetParams("timeout")
+        connect_to_deepseek(api_key, result_var, SetVar, PrintException, timeout)
 
     elif module == "get_models":
         result_var = GetParams("result_var")

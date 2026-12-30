@@ -1,8 +1,28 @@
 from deepseek.api import DeepSeekAPI
 import traceback
 from deepseek_client import set_deepseek_client
+import math
 
-def connect_to_deepseek(api_key, result_var, SetVar, PrintException):
+
+DEFAULT_CONNECT_TIMEOUT = 30  # segundos para establecer la conexión
+DEFAULT_READ_TIMEOUT = 60 
+
+
+def to_seconds(value, default):
+
+    if value in (None, ""):
+        return default
+
+    try:
+        value = float(value)
+    except (ValueError, TypeError):
+        raise Exception("The timeout must be a number of seconds.")
+
+    if not math.isfinite(value) or value <= 0:
+        raise Exception("The timeout must be a finite number greater than 0.")
+    return value
+
+def connect_to_deepseek(api_key, result_var, SetVar, PrintException, timeout=None):
     """
     Conectar a DeepseekAI usando el SDK oficial.
 
@@ -16,6 +36,8 @@ def connect_to_deepseek(api_key, result_var, SetVar, PrintException):
         # Establecer el resultado como False por defecto
         SetVar(result_var, False)
         
+        timeout = (DEFAULT_CONNECT_TIMEOUT, to_seconds(timeout, DEFAULT_READ_TIMEOUT))
+        
         print("Starting connection with DeepSeek AI...")
         print(f"API Key (masked): {'*' * (len(api_key)-4) + api_key[-4:] if api_key else 'Not provided'}")
         
@@ -27,7 +49,7 @@ def connect_to_deepseek(api_key, result_var, SetVar, PrintException):
             raise ValueError("API key must start with 'sk-'")
         
         # Intentar crear el cliente y listar modelos
-        client = DeepSeekAPI(api_key=api_key)
+        client = DeepSeekAPI(api_key=api_key, timeout=timeout)
         set_deepseek_client(client)
         models = client.get_models()
         

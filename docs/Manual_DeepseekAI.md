@@ -82,6 +82,7 @@ Establish connection to DeepseekAI
 |Parameters|Description|example|
 | --- | --- | --- |
 |API Key|Your DeepseekAI API key|sk-ant...|
+|Optional wait time (seconds)|Maximum wait time for a response from DeepseekAI, in seconds. Default 60 seconds.|60|
 |Assign to variable|Variable name to store the connection|DeepseekAIResult|
 
 ### Get Models
