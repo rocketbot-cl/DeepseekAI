@@ -1,6 +1,6 @@
 {
   "name": "DeepseekAI",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "Pedro Dresch",
   "license": "MIT",
   "description": "Module to interact with DeepseekAI models from Rocketbot.",
